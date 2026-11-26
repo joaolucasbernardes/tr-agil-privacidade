@@ -107,10 +107,10 @@
 
   <p class="meta">
     <b>Extensão:</b> TR Ágil, ferramentas da CPE para as Turmas Recursais (EPROC TJMG)<br>
-    <b>Versão a que este texto corresponde:</b> 1.17.18<br>
+    <b>Versão a que este texto corresponde:</b> 1.18.1<br>
     <b>Responsável pelo tratamento:</b> João Lucas Bernardes, desenvolvedor da extensão<br>
     <b>Contato:</b> <a href="mailto:joaolucasbernardes@gmail.com">joaolucasbernardes@gmail.com</a><br>
-    <b>Última atualização:</b> 25 de novembro de 2026
+    <b>Última atualização:</b> 26 de novembro de 2026
   </p>
 
   <h2 id="frase">Em resumo</h2>
@@ -170,10 +170,10 @@
     <table>
       <thead><tr><th>Endereço</th><th>Para quê</th></tr></thead>
       <tbody>
-        <tr><td><code>https://eproc1g.tjmg.jus.br</code></td><td>ler a página aberta, consultar impedimentos e mesmas partes, examinar sua lista de minutas, ler os três modelos da certidão de triagem cadastrados no sistema e gravar apenas o que você solicitar</td></tr>
+        <tr><td><code>https://eproc1g.tjmg.jus.br</code></td><td>ler a página aberta, consultar impedimentos e mesmas partes, ler quem assinou as decisões da origem, examinar sua lista de minutas, ler os três modelos da certidão de triagem cadastrados no sistema e gravar apenas o que você solicitar</td></tr>
         <tr><td><code>https://eproc2g.tjmg.jus.br</code></td><td>o mesmo, no segundo grau</td></tr>
         <tr><td><code>https://pjerecursal.tjmg.jus.br</code></td><td>realizar a consulta processual <b>pública</b> oferecida pelo PJe-Recursal</td></tr>
-        <tr><td><code>http://uailab-1.ad.tjmg.jus.br:3000</code></td><td>consultar o painel de impedimentos disponível na rede interna do TJMG</td></tr>
+        <tr><td><code>http://uailab-1.ad.tjmg.jus.br:3000</code></td><td>consultar o painel de impedimentos disponível na rede interna do TJMG, quando essa consulta é ligada nas opções</td></tr>
       </tbody>
     </table>
   </div>
@@ -213,6 +213,11 @@
     <li>da tabela de eventos da capa, o número e a data de cada evento, o tipo do
     documento e a inscrição de quem o protocolou. Esses dados permitem contar os
     recorrentes e escolher entre as duas redações da certidão de triagem;</li>
+    <li>com a leitura dos autos ativa, todos os eventos do processo e o texto
+    dos despachos, decisões e sentenças proferidos antes da chegada à Turma,
+    para identificar o magistrado que assinou cada um. O texto é lido na
+    memória da aba e descartado; do resultado ficam apenas o nome do
+    magistrado, o evento, a data e a descrição do ato;</li>
     <li>quando você solicita a análise de duplicidades ou a conferência de
     processos sem certidão, sua lista de minutas na área de trabalho, incluindo
     número do processo, tipo e código da minuta, data de criação, status e
@@ -342,14 +347,15 @@
       <thead><tr><th>Chave</th><th>O que guarda</th><th>Por quanto tempo</th></tr></thead>
       <tbody>
         <tr>
-          <td><code>ept.tool.*</code> (30 chaves)</td>
+          <td><code>ept.tool.*</code> (31 chaves)</td>
           <td>o estado ligado ou desligado de cada ferramenta. Quase todas
           começam ativas. As exceções são a Triagem AI, a Triagem Express, ainda em teste e
           responsável também pelo painel do editor, pelos botões da barra e pelo
           Dossiê para a IA, e o modo escuro, que só muda toda a aparência do
-          sistema quando você escolhe ativá-lo, o preenchimento de senha e
-          a tarja de lembretes da capa.
-          Existem 30 chaves e 29
+          sistema quando você escolhe ativá-lo, o preenchimento de senha,
+          a tarja de lembretes da capa e a consulta ao painel de impedimentos
+          do TJMG, que a leitura dos autos substitui por padrão.
+          Existem 31 chaves e 30
           ferramentas visíveis; a última pertence a uma ferramenta recolhida
           nesta versão e é preservada para quando ela retornar</td>
           <td>até você mudar</td>
@@ -509,7 +515,7 @@
         </tr>
         <tr>
           <td><code>ept.partes.*</code>, <code>ept.partesEproc.*</code>, <code>ept.imped.*</code>, <code>ept.capa.*</code>, <code>ept.lembrete.*</code>, <code>ept.localizador.*</code></td>
-          <td>os resultados associados a cada processo: mesmas partes no PJe e no EPROC, impedimentos, dados da capa e endereços das seções Lembretes e Localizadores. Para processos migrados, o cache de impedimento também mantém as datas e o órgão da passagem anterior no PJe, permitindo identificar os atos praticados na própria Turma</td>
+          <td>os resultados associados a cada processo: mesmas partes no PJe e no EPROC, impedimentos, dados da capa e endereços das seções Lembretes e Localizadores. Para processos migrados, o cache de impedimento também mantém as datas e o órgão da passagem anterior no PJe, permitindo identificar os atos praticados na própria Turma. A leitura dos autos acrescenta os nomes dos magistrados que assinaram atos da origem, com o evento, a data e a descrição de cada ato, e a relação do que não pôde ser lido; o texto das decisões não é guardado, e uma leitura interrompida por falha de rede não é registrada</td>
           <td><b>4 horas</b>. A exceção é o impedimento já confirmado com os atos
           do magistrado, que permanece válido por <b>8 horas</b>. Todos os
           registros são descartados quando muda a versão da extensão</td>
@@ -619,7 +625,7 @@
         <tr>
           <td><b>Painel de impedimentos</b> do TJMG (rede interna)</td>
           <td>número do processo consultado e nome do respectivo magistrado</td>
-          <td>verificar a existência de declaração de impedimento ou suspeição para o item 6 da certidão</td>
+          <td>verificar a existência de declaração de impedimento ou suspeição para o item 6 da certidão. A consulta nasce desligada e só ocorre quando você a liga nas opções</td>
         </tr>
       </tbody>
     </table>
