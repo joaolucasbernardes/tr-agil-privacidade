@@ -107,7 +107,7 @@
 
   <p class="meta">
     <b>Extensão:</b> TR Ágil, ferramentas da CPE para as Turmas Recursais (EPROC TJMG)<br>
-    <b>Versão a que este texto corresponde:</b> 1.21.0<br>
+    <b>Versão a que este texto corresponde:</b> 1.21.2<br>
     <b>Responsável pelo tratamento:</b> João Lucas Bernardes, desenvolvedor da extensão<br>
     <b>Contato:</b> <a href="mailto:joaolucasbernardes@gmail.com">joaolucasbernardes@gmail.com</a><br>
     <b>Última atualização:</b> 10 de dezembro de 2026
@@ -247,9 +247,10 @@
     processo aberto, com número, tipo, situação, CPF ou CNPJ de quem emitiu,
     datas e valor, consultada a cada abertura da capa. Quando você clica em Ver
     Detalhes ou em Gerar Relatório, também os dados completos daquela guia,
-    inclusive o nome do pagador, ou o PDF dela. Nada disso é gravado: fica na
-    memória da aba e é descartado ao fechar a capa, e o PDF é aberto numa aba
-    nova do navegador;</li>
+    inclusive o nome do pagador, ou o PDF dela. Tudo fica na memória da aba e é
+    descartado ao fechar a capa, e o PDF é aberto numa aba nova do navegador. Com
+    a Triagem Express ligada, só a quantidade de guias e o valor de cada uma são
+    guardados, para o painel do editor da minuta, como descrito no item 5;</li>
     <li>nesse mesmo formulário, <b>Processo Migrado</b> e o <b>nível de
     sigilo</b>, quando a prevenção do órgão julgador verifica uma passagem
     anterior por outra Turma Recursal. O sigilo é necessário porque processos
@@ -554,6 +555,16 @@
           de cada recurso. Tudo vem da capa já aberta, sem nova consulta. O
           registro permite que a Triagem Express, executada no editor da minuta,
           utilize informações disponíveis apenas na capa</td>
+          <td><b>4 horas</b>, com descarte antecipado sempre que muda a versão da extensão</td>
+        </tr>
+        <tr>
+          <td><code>ept.custas.*</code></td>
+          <td>com a Triagem Express ligada, para cada processo, a quantidade de
+          guias de custas lidas na capa e o valor de cada uma. Nenhum outro dado
+          da guia é guardado: nem número, nem CPF ou CNPJ, nem nome. O registro
+          permite que o painel da Triagem Express, executado no editor da minuta,
+          informe se há guia no processo, e é apagado quando a consulta da capa
+          não é concluída</td>
           <td><b>4 horas</b>, com descarte antecipado sempre que muda a versão da extensão</td>
         </tr>
         <tr>
